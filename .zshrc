@@ -114,6 +114,7 @@ fi
 if ! iscmd docker && iscmd podman; then
 	alias docker='podman'
 	alias c='podman-compose'
+	alias cup='podman-compose --podman-run-args=--replace up -d'
 fi
 
 [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
