@@ -13,7 +13,11 @@ keybind = alt+0=unbind
 keybind = alt+left=unbind
 keybind = alt+right=unbind
 keybind = alt+u=unbind
-macos-option-as-alt = true
+# Send Alt+. as ESC . for shell last-argument/history shortcuts.
+keybind = alt+period=esc:.
+# Keep left Option as Alt for shell shortcuts (e.g. Alt+.); right Option
+# remains available for Polish characters.
+macos-option-as-alt = left
 window-save-state = always
 shell-integration = detect
 shell-integration-features = no-sudo,cursor,title
