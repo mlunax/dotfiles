@@ -119,6 +119,9 @@ fi
 
 [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
 
+# Keep npm global installs out of read-only package stores such as /nix/store.
+export NPM_CONFIG_PREFIX="$HOME/.local/npm"
+export PATH="$NPM_CONFIG_PREFIX/bin:$PATH"
 
 
 # configure completion
