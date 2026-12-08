@@ -93,6 +93,25 @@ end
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
+-- Save a buffer that is writable only with elevated privileges.
+local function sudo_write()
+    local filename = vim.api.nvim_buf_get_name(0)
+    if filename == "" then
+        vim.notify("Cannot sudo-write an unnamed buffer", vim.log.levels.ERROR)
+        return
+    end
+
+    -- Let Neovim serialize the buffer, and shell-escape the path for filenames
+    -- containing spaces or other special characters.
+    vim.cmd("write !sudo tee " .. vim.fn.shellescape(filename) .. " > /dev/null")
+    if vim.v.shell_error == 0 then
+        vim.bo.modified = false
+    end
+end
+
+vim.api.nvim_create_user_command("SudoWrite", sudo_write, { desc = "Save current file with sudo" })
+vim.cmd("cnoreabbrev w!! SudoWrite")
+
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
