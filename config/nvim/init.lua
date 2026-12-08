@@ -101,9 +101,15 @@ local function sudo_write()
         return
     end
 
+    -- Authenticate in an interactive shell; :write ! sends the buffer on stdin.
+    vim.cmd("!sudo -v")
+    if vim.v.shell_error ~= 0 then
+        return
+    end
+
     -- Let Neovim serialize the buffer, and shell-escape the path for filenames
     -- containing spaces or other special characters.
-    vim.cmd("write !sudo tee " .. vim.fn.shellescape(filename) .. " > /dev/null")
+    vim.cmd("write !sudo -n tee " .. vim.fn.shellescape(filename) .. " > /dev/null")
     if vim.v.shell_error == 0 then
         vim.bo.modified = false
     end

@@ -5,8 +5,14 @@ function! SudoWrite()
         return
     endif
 
+    " Authenticate in an interactive shell; :write ! sends the buffer on stdin.
+    execute '!sudo -v'
+    if v:shell_error != 0
+        return
+    endif
+
     " Let Vim serialize the buffer, and quote paths with spaces or shell characters.
-    execute 'write !sudo tee ' . shellescape(expand('%:p')) . ' > /dev/null'
+    execute 'write !sudo -n tee ' . shellescape(expand('%:p')) . ' > /dev/null'
     if v:shell_error == 0
         setlocal nomodified
     endif
