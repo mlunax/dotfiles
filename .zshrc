@@ -117,6 +117,9 @@ if ! iscmd docker && iscmd podman; then
 	alias cup='podman-compose --podman-run-args=--replace up -d'
 fi
 
+alias tailup='tailscale up'
+alias taildown='tailscale down'
+
 [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
 
 # Keep npm global installs out of read-only package stores such as /nix/store.
