@@ -57,7 +57,7 @@ alias sudo='sudo '
 # Rename the tmux window to the resolved SSH host while connected.
 ssh() {
 	local target window_id previous_name previous_auto previous_allow
-	local had_auto_option had_allow_option status
+	local had_auto_option had_allow_option ssh_status
 
 	if [[ -z "$TMUX" ]] || ! command -v tmux >/dev/null 2>&1; then
 		command ssh "$@"
@@ -91,7 +91,7 @@ ssh() {
 	tmux set-window-option -t "$window_id" allow-rename off
 	tmux rename-window -t "$window_id" "ssh: $target"
 	command ssh "$@"
-	status=$?
+	ssh_status=$?
 
 	tmux rename-window -t "$window_id" "$previous_name"
 	if (( had_auto_option )); then
@@ -104,7 +104,7 @@ ssh() {
 	else
 		tmux set-window-option -u -t "$window_id" allow-rename
 	fi
-	return $status
+	return $ssh_status
 }
 
 #generate random things
