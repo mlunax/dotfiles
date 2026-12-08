@@ -73,7 +73,7 @@
       "format_on_save": "off"
     }
   },
-  "disable_ai": false,
+  "disable_ai": true,
   "helix_mode": false,
   "auto_update": false,
   "vim_mode": true,
@@ -85,4 +85,3 @@
     "dark": "One Dark",
   },
 }
-
