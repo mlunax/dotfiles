@@ -54,6 +54,59 @@ alias 'darwin-rb'="darwin-rebuild switch --flake ~/Documents/dotfiles_macos"
 
 alias sudo='sudo '
 
+# Rename the tmux window to the resolved SSH host while connected.
+ssh() {
+	local target window_id previous_name previous_auto previous_allow
+	local had_auto_option had_allow_option status
+
+	if [[ -z "$TMUX" ]] || ! command -v tmux >/dev/null 2>&1; then
+		command ssh "$@"
+		return $?
+	fi
+
+	target=$(command ssh -G "$@" 2>/dev/null | awk '$1 == "hostname" { print $2; exit }')
+	if [[ -z "$target" ]]; then
+		command ssh "$@"
+		return $?
+	fi
+
+	window_id=$(tmux display-message -p '#{window_id}') || {
+		command ssh "$@"
+		return $?
+	}
+	previous_name=$(tmux display-message -p -t "$window_id" '#{window_name}')
+
+	if previous_auto=$(tmux show-options -w -t "$window_id" -v automatic-rename 2>/dev/null); then
+		had_auto_option=1
+	else
+		had_auto_option=0
+	fi
+	if previous_allow=$(tmux show-options -w -t "$window_id" -v allow-rename 2>/dev/null); then
+		had_allow_option=1
+	else
+		had_allow_option=0
+	fi
+
+	tmux set-window-option -t "$window_id" automatic-rename off
+	tmux set-window-option -t "$window_id" allow-rename off
+	tmux rename-window -t "$window_id" "ssh: $target"
+	command ssh "$@"
+	status=$?
+
+	tmux rename-window -t "$window_id" "$previous_name"
+	if (( had_auto_option )); then
+		tmux set-window-option -t "$window_id" automatic-rename "$previous_auto"
+	else
+		tmux set-window-option -u -t "$window_id" automatic-rename
+	fi
+	if (( had_allow_option )); then
+		tmux set-window-option -t "$window_id" allow-rename "$previous_allow"
+	else
+		tmux set-window-option -u -t "$window_id" allow-rename
+	fi
+	return $status
+}
+
 #generate random things
 alias generatesecretpy='python3 -c "import secrets; print(secrets.token_urlsafe(32), end=\"\")"'
 alias generaterandomport='python3 -c "import random; print(random.randint(1000,65536), end=\"\")"'
