@@ -51,7 +51,7 @@ alias l.='ls -d .* --color=auto'
 #nix aliases
 # alias 'darwin-rb'="darwin-rebuild switch --flake ~/Documents/dotfiles_macos#$HOST"
 alias 'darwin-rb'="darwin-rebuild switch --flake ~/Documents/dotfiles_macos"
-
+alias 'darwin-rb-upgrade'='darwin-rebuild switch --flake ~/Documents/dotfiles_macos#Sayuri-upgrade'
 alias sudo='sudo '
 
 # Rename the tmux window to the resolved SSH host while connected.
