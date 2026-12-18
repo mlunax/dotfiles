@@ -64,7 +64,7 @@ ssh() {
 		return $?
 	fi
 
-	target=$(command ssh -G "$@" 2>/dev/null | awk '$1 == "hostname" { print $2; exit }')
+	target=$(command ssh -G "$@" 2>/dev/null | awk '$1 == "host" { print $2; exit }')
 	if [[ -z "$target" ]]; then
 		command ssh "$@"
 		return $?
